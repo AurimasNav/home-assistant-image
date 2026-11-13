@@ -1,11 +1,17 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": [
+    "config:recommended"
+  ],
+  "platformAutomerge": false,
+  "automergeType": "pr",
   "customManagers": [
     {
       "customType": "regex",
       "description": "Integrations fetched from a git tag and pinned by commit (components.yaml): tag and commit move together",
-      "managerFilePatterns": ["/^components\\.yaml$/"],
+      "managerFilePatterns": [
+        "/^components\\.yaml$/"
+      ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>github-tags) depName=(?<depName>\\S+)\\s+tag: (?<currentValue>\\S+)\\s+commit: (?<currentDigest>[0-9a-f]{40})"
       ]
@@ -13,7 +19,9 @@
     {
       "customType": "regex",
       "description": "Integrations without tags, pinned to a branch commit (hass-eso)",
-      "managerFilePatterns": ["/^components\\.yaml$/"],
+      "managerFilePatterns": [
+        "/^components\\.yaml$/"
+      ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>git-refs) depName=(?<depName>\\S+)\\s+branch: (?<currentValue>\\S+)\\s+commit: (?<currentDigest>[0-9a-f]{40})"
       ]
@@ -21,7 +29,9 @@
     {
       "customType": "regex",
       "description": "Integrations installed from a release zip, pinned by sha256: version and hash move together",
-      "managerFilePatterns": ["/^components\\.yaml$/"],
+      "managerFilePatterns": [
+        "/^components\\.yaml$/"
+      ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>github-release-attachments) depName=(?<depName>\\S+)\\s+tag: (?<currentValue>\\S+)\\s+asset: \\S+\\s+sha256: (?<currentDigest>[0-9a-f]{64})"
       ]
@@ -30,24 +40,40 @@
   "packageRules": [
     {
       "description": "Integration releases: stable X.Y.Z / vX.Y.Z only (upstreams also tag betas such as v0.9.22b1 and v0.6.19-beta7)",
-      "matchManagers": ["custom.regex"],
-      "matchDatasources": ["github-tags", "github-release-attachments"],
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDatasources": [
+        "github-tags",
+        "github-release-attachments"
+      ],
       "allowedVersions": "/^v?\\d+\\.\\d+\\.\\d+$/"
     },
     {
       "description": "Home Assistant: stable releases only (no betas or dev builds)",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/home-assistant/home-assistant"],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/home-assistant/home-assistant"
+      ],
       "allowedVersions": "/^\\d{4}\\.\\d{1,2}\\.\\d+$/"
     },
     {
-      "description": "Minor and patch updates merge themselves once the build and both offline tests pass",
-      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "description": "Minor and patch updates merge themselves once the build and both offline tests pass. Renovate merges them itself (platformAutomerge off): this private repo on GitHub Free has no branch protection, which GitHub's auto-merge needs",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pinDigest"
+      ],
       "automerge": true
     },
     {
       "description": "hass-eso has no releases: every upstream commit on main waits for a human",
-      "matchDatasources": ["git-refs"],
+      "matchDatasources": [
+        "git-refs"
+      ],
       "automerge": false
     }
   ]
