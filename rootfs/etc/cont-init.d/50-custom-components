@@ -1,0 +1,69 @@
+#!/usr/bin/with-contenv python3
+"""Copy the integrations baked into the image to /config/custom_components.
+
+Runs at every container start (s6 cont-init), before Home Assistant. Home
+Assistant only loads custom integrations from <config>/custom_components, and
+/config is the persistent volume, so the image's copy has to be placed there.
+
+Only the domains this image ships are touched; anything else in
+custom_components is left alone. A domain is replaced only when its pin
+differs from the marker written by the previous copy, and the swap is atomic
+(new copy beside the old one, then rename). Never blocks Home Assistant: on
+any error the message is logged and the existing copy stays.
+"""
+
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+SRC = Path(os.environ.get("IMAGE_COMPONENTS", "/opt/home-assistant-image/custom_components"))
+DST = Path(os.environ.get("HA_CONFIG", "/config")) / "custom_components"
+MARKER = ".image-component.json"
+
+
+def log(msg):
+    print(f"[custom-components] {msg}", flush=True)
+
+
+def install(domain, meta):
+    target = DST / domain
+    marker = target / MARKER
+    try:
+        if json.loads(marker.read_text()) == meta:
+            return f"{domain}: {meta['ref']} already in place"
+    except (OSError, ValueError):
+        pass
+    staging = DST / f".{domain}.new"
+    old = DST / f".{domain}.old"
+    shutil.rmtree(staging, ignore_errors=True)
+    shutil.copytree(SRC / domain, staging)
+    (staging / MARKER).write_text(json.dumps(meta, sort_keys=True) + "\n")
+    shutil.rmtree(old, ignore_errors=True)
+    if target.is_symlink() or target.is_file():
+        target.unlink()
+    elif target.exists():
+        target.rename(old)
+    staging.rename(target)
+    shutil.rmtree(old, ignore_errors=True)
+    return f"{domain}: installed {meta['ref']} (version {meta['manifest_version']})"
+
+
+def main():
+    try:
+        components = json.loads((SRC / ".components.json").read_text())
+        DST.mkdir(parents=True, exist_ok=True)
+    except (OSError, ValueError) as exc:
+        log(f"nothing to do: {exc}")
+        return 0
+    for domain, meta in sorted(components.items()):
+        try:
+            log(install(domain, meta))
+        except Exception as exc:  # noqa: BLE001 - never block Home Assistant
+            log(f"{domain}: copy failed, keeping what is there: {exc}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

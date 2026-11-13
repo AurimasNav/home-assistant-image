@@ -1,0 +1,62 @@
+# Custom integrations baked into the image (scripts/fetch_components.py).
+# Every entry is pinned to immutable content: a commit SHA for source checkouts,
+# a sha256 for release zips. Renovate bumps the version and the pin together;
+# the build fails if a tag no longer points at its pinned commit.
+#
+# source: github  -> custom_components/<domain> from the repo at `commit`
+# source: release -> release asset `asset` (a zip of the integration folder), checked by sha256
+#
+# Licences: Mammotion-HA and hass-eso have none, which is why this repo and its
+# image are private.
+
+- domain: bhyve
+  source: github
+  repo: sebr/bhyve-home-assistant
+  # renovate: datasource=github-tags depName=sebr/bhyve-home-assistant
+  tag: 4.1.2
+  commit: 8efe54f6e94c18bc73174657476ba1ae9afadc2c
+
+- domain: byd_vehicle
+  source: github
+  repo: jkaberg/hass-byd-vehicle
+  # renovate: datasource=github-tags depName=jkaberg/hass-byd-vehicle
+  tag: 0.0.92
+  commit: 4112beb5b50c302686758e6028745af44d3de3b9
+
+- domain: eso
+  source: github
+  repo: algirdasc/hass-eso
+  # No tags upstream: tracks the default branch by commit.
+  # renovate: datasource=git-refs depName=https://github.com/algirdasc/hass-eso
+  branch: main
+  commit: 5969af16786d9af87b68dd9c79f2cfb22730c851
+
+- domain: hikvision_bridge
+  source: github
+  repo: yannik2480/hikvision_bridge
+  # renovate: datasource=github-tags depName=yannik2480/hikvision_bridge
+  tag: v0.9.20
+  commit: ff16c9f044bbc52a1382e562277b1a684356390e
+
+- domain: mammotion
+  source: github
+  repo: mikey0000/Mammotion-HA
+  # renovate: datasource=github-tags depName=mikey0000/Mammotion-HA
+  tag: v0.6.18
+  commit: d7ef636a74666f66b9e2366156785bf6adef0454
+
+- domain: bambu_lab
+  source: release
+  repo: greghesp/ha-bambulab
+  # renovate: datasource=github-release-attachments depName=greghesp/ha-bambulab
+  tag: v2.3.0
+  asset: bambu_lab.zip
+  sha256: bf85e7c529f5a39804e4ac7bf43ebe0826bf064f5ad70110f0c991a61ad95b91
+
+- domain: petkit
+  source: release
+  repo: Jezza34000/homeassistant_petkit
+  # renovate: datasource=github-release-attachments depName=Jezza34000/homeassistant_petkit
+  tag: 1.29.0
+  asset: petkit.zip
+  sha256: 532fca4941fde48add23ee4c44c6b365f1a05a0ac99d5a7d830d7a8e0b5e15d5
