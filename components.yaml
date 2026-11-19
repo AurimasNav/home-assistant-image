@@ -35,8 +35,8 @@
   source: github
   repo: yannik2480/hikvision_bridge
   # renovate: datasource=github-tags depName=yannik2480/hikvision_bridge
-  tag: v0.9.20
-  commit: ff16c9f044bbc52a1382e562277b1a684356390e
+  tag: v0.9.22
+  commit: 8e579403b3979a761c36ed4b6d50eeb57379f284
 
 - domain: mammotion
   source: github
