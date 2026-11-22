@@ -20,8 +20,8 @@
   source: github
   repo: jkaberg/hass-byd-vehicle
   # renovate: datasource=github-tags depName=jkaberg/hass-byd-vehicle
-  tag: 0.0.99
-  commit: ce6c74f54f9bcecec1d9685019f66aca5cca21c3
+  tag: 0.0.101
+  commit: c1c7ba300828502b638e7fca4edfbf8cae01b34b
 
 - domain: eso
   source: github
