@@ -42,8 +42,8 @@
   source: github
   repo: mikey0000/Mammotion-HA
   # renovate: datasource=github-tags depName=mikey0000/Mammotion-HA
-  tag: v0.6.27
-  commit: 8c474b3d84f535ffbe1bed9f7fa13410c94a2788
+  tag: v0.6.28
+  commit: ec37547f379a9af631cdd4f7a872fa0827e5b5c6
 
 - domain: bambu_lab
   source: release
