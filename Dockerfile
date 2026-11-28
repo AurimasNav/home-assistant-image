@@ -1,19 +1,21 @@
 # syntax=docker/dockerfile:1
-# Home Assistant with our custom integrations and their Python packages baked in,
-# so a restart needs neither GitHub nor PyPI. components.yaml pins the integrations;
-# the FROM line pins Home Assistant (tag + digest, Renovate bumps both).
+# Home Assistant with our custom integrations, their Python packages and Lovelace
+# cards baked in, so a restart needs neither GitHub nor PyPI. components.yaml pins
+# the integrations and cards; the FROM line pins Home Assistant (tag + digest,
+# Renovate bumps both).
 
 FROM ghcr.io/home-assistant/home-assistant:2026.11.3@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847 AS base
 
-# Fetch the integrations at their pinned commits / release hashes.
+# Fetch the integrations and cards at their pinned commits / release hashes.
 FROM base AS fetch
 RUN apk add --no-cache git
 COPY components.yaml scripts/fetch_components.py /build/
+COPY custom_components /build/custom_components
 RUN python3 /build/fetch_components.py /build/components.yaml /out
 
 FROM base
 LABEL org.opencontainers.image.source="https://github.com/AurimasNav/home-assistant-image" \
-      org.opencontainers.image.description="Home Assistant with pinned custom integrations and their requirements preinstalled"
+      org.opencontainers.image.description="Home Assistant with pinned custom integrations, their requirements and Lovelace cards preinstalled"
 
 ARG IMAGE_DIR=/opt/home-assistant-image
 COPY --from=fetch /out/custom_components ${IMAGE_DIR}/custom_components
@@ -36,6 +38,11 @@ RUN set -e \
         -r ${IMAGE_DIR}/requirements.txt \
     && uv pip freeze > ${IMAGE_DIR}/freeze-image.txt \
     && python3 -m compileall -q ${IMAGE_DIR}/custom_components
+
+# Lovelace cards, served from here by the image_cards integration (not copied to
+# /config/www). After the requirement install so a card bump doesn't redo it.
+COPY --from=fetch /out/www ${IMAGE_DIR}/www
+COPY --from=fetch /out/cards.json ${IMAGE_DIR}/cards.json
 
 COPY scripts/check_image.py ${IMAGE_DIR}/check_image.py
 

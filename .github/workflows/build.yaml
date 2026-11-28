@@ -52,7 +52,7 @@ jobs:
       - name: Self-test (offline)
         run: docker run --rm --network none --entrypoint python3 "${IMAGE}:test" /opt/home-assistant-image/check_image.py
 
-      - name: Start test (offline, empty /config, two starts)
+      - name: Start test (offline, fresh /config, two starts, cards served)
         run: bash scripts/start_test.sh "${IMAGE}:test"
 
       - name: Start test log

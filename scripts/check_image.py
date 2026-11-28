@@ -9,10 +9,13 @@
    resolves every integration with pip replaced by a recorder, so any install
    attempt fails the check.
 5. Prints which packages the requirement install added or changed versus the base.
+6. Every baked Lovelace card is in place with its pinned sha256, and image_cards
+   (which serves them) is in the startup copy list with its files.
 
-Exit code 1 on any failure in 1-4.
+Exit code 1 on any failure in 1-4 or 6.
 """
 
+import hashlib
 import importlib
 import json
 import os
@@ -74,6 +77,44 @@ def resolve_with_home_assistant(domains):
     return failures
 
 
+def check_cards(components):
+    """Cards in www/ match the pins fetch_components.py recorded in cards.json, nothing
+    unlisted is served, and the image_cards integration ships to /config with them."""
+    failures = []
+    www = IMAGE_DIR / "www"
+    cards = json.loads((IMAGE_DIR / "cards.json").read_text())
+    for name, meta in sorted(cards.items()):
+        path = www / name
+        if not path.is_file():
+            print(f"  FAIL {name}: missing")
+            failures.append(f"card {name}: missing from {www}")
+            continue
+        got = hashlib.sha256(path.read_bytes()).hexdigest()
+        if got != meta["sha256"]:
+            print(f"  FAIL {name}: sha256 {got}, pinned {meta['sha256']}")
+            failures.append(f"card {name}: sha256 does not match the pin")
+            continue
+        licence = f"licenses/{meta['card']}.txt"
+        if not (IMAGE_DIR / licence).is_file():
+            licence = "no licence file"
+        print(f"  ok   {name}: {meta['repo']} {meta['tag']} ({got[:12]}), {path.stat().st_size} bytes, {licence}")
+    for path in sorted(www.iterdir()):
+        if path.name not in cards:
+            print(f"  FAIL {path.name}: in {www} but not in cards.json")
+            failures.append(f"card {path.name}: not listed in cards.json")
+    if not cards:
+        print("  no cards")
+        return failures
+    src = IMAGE_DIR / "custom_components" / "image_cards"
+    missing = [f for f in ("__init__.py", "manifest.json") if not (src / f).is_file()]
+    if "image_cards" not in components or missing:
+        print(f"  FAIL image_cards: in .components.json {'image_cards' in components}, missing files {missing}")
+        failures.append("image_cards: not set up for the startup copy, the cards would not be served")
+    else:
+        print(f"  ok   image_cards: {components['image_cards']['ref']}, copied to /config at start")
+    return failures
+
+
 def main():
     components = json.loads((IMAGE_DIR / "custom_components" / ".components.json").read_text())
     failures = []
@@ -122,6 +163,9 @@ def main():
 
     print("== Home Assistant requirement processing (pip install trapped)")
     failures += resolve_with_home_assistant(sorted(components))
+
+    print("== Lovelace cards (sha256 against the pins in cards.json)")
+    failures += check_cards(components)
 
     if failures:
         print("\nFAILED:\n  " + "\n  ".join(failures))
