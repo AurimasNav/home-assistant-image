@@ -1,10 +1,13 @@
-# Custom integrations baked into the image (scripts/fetch_components.py).
+# Custom integrations and Lovelace cards baked into the image (scripts/fetch_components.py).
 # Every entry is pinned to immutable content: a commit SHA for source checkouts,
-# a sha256 for release zips. Renovate bumps the version and the pin together;
+# a sha256 for release assets. Renovate bumps the version and the pin together;
 # the build fails if a tag no longer points at its pinned commit.
 #
 # source: github  -> custom_components/<domain> from the repo at `commit`
 # source: release -> release asset `asset` (a zip of the integration folder), checked by sha256
+# source: local   -> this repo's own integration at `path`, pinned by a hash of its files
+# card: <name>    -> a Lovelace card: release asset `asset` (one .js file), checked by sha256,
+#                    served by image_cards as /image-cards/<name>.js
 #
 # Licences: Mammotion-HA and hass-eso have none, which is why this repo and its
 # image are private.
@@ -60,3 +63,16 @@
   tag: 1.29.0
   asset: petkit.zip
   sha256: 532fca4941fde48add23ee4c44c6b365f1a05a0ac99d5a7d830d7a8e0b5e15d5
+
+# Serves the cards below and loads them in every frontend (custom_components/image_cards).
+- domain: image_cards
+  source: local
+  path: custom_components/image_cards
+
+- card: apexcharts-card
+  source: release
+  repo: RomRider/apexcharts-card
+  # renovate: datasource=github-release-attachments depName=RomRider/apexcharts-card
+  tag: v2.2.3
+  asset: apexcharts-card.js
+  sha256: 346780707773fb90c45e9eeaf8acb010d16a8089e86563a242cc4e1d8995f718

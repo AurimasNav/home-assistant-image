@@ -1,0 +1,10 @@
+{
+  "domain": "image_cards",
+  "name": "Image cards",
+  "codeowners": ["@AurimasNav"],
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/AurimasNav/home-assistant-image#lovelace-cards",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "1.0.0"
+}
