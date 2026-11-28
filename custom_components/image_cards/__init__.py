@@ -55,6 +55,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         return True
 
     await hass.http.async_register_static_paths([StaticPathConfig(URL_PATH, str(WWW_DIR), cache_headers=True)])
-    for name, sha256 in sorted(cards.items()):
+    # The frontend keeps these URLs in a set, so load order between cards isn't defined.
+    for name, sha256 in cards.items():
         add_extra_js_url(hass, f"{URL_PATH}/{name}?v={sha256[:12]}")
     return True

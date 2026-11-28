@@ -75,6 +75,16 @@
         "git-refs"
       ],
       "automerge": false
+    },
+    {
+      "description": "Lovelace cards: CI only checks the file's bytes, not that the card still renders, so card bumps wait for a human who checks the dashboards",
+      "matchDatasources": [
+        "github-release-attachments"
+      ],
+      "matchPackageNames": [
+        "RomRider/apexcharts-card"
+      ],
+      "automerge": false
     }
   ]
 }

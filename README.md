@@ -48,14 +48,19 @@ Renovate in k8s-at-home picks up the new tag.
 ## Updates
 
 Renovate bumps Home Assistant (tag + digest) and each integration and card (tag + commit, or
-version + sha256) here. Minor and patch updates merge themselves when CI is green. hass-eso has no
-releases and tracks `main` by commit; those PRs wait for a human.
+version + sha256) here. Minor and patch updates merge themselves when CI is green. Two kinds wait
+for a human: hass-eso, which has no releases and tracks `main` by commit, and cards, because CI
+only checks a card's bytes, not that the dashboards still render with it.
 
 ## Adding an integration
 
 Add an entry to `components.yaml` (copy one of the same `source` type: `github` for a repo
 with `custom_components/<domain>/`, `release` for a release zip of that folder) with its tag
 and the commit or sha256, then open a PR. Check the repo's licence first.
+
+Our own integrations live in this repo under `custom_components/<domain>/` and use
+`source: local` with a `path:`. Their pin is a hash of their files (without `__pycache__`),
+computed at build time, so any code change reinstalls them on the next start.
 
 ## Lovelace cards
 
