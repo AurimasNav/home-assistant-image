@@ -73,6 +73,6 @@
   source: release
   repo: RomRider/apexcharts-card
   # renovate: datasource=github-release-attachments depName=RomRider/apexcharts-card
-  tag: v2.2.3
+  tag: v3.2.0
   asset: apexcharts-card.js
-  sha256: 346780707773fb90c45e9eeaf8acb010d16a8089e86563a242cc4e1d8995f718
+  sha256: 9ecb31ae74bc6d91e0e0457574c920c9aacae019d3ad215935e3d4fa8d2c44d9
