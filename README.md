@@ -4,8 +4,9 @@ Home Assistant with our custom integrations, their Python packages and the Lovel
 cards our dashboards use baked in. A restart needs neither GitHub nor PyPI. Deployed by
 [AurimasNav/k8s-at-home](https://github.com/AurimasNav/k8s-at-home) (`gitops/home-assistant`).
 
-**Private on purpose:** two of the integrations (Mammotion-HA, hass-eso) have no
-licence, so their code can't be republished.
+**The repo is public, the image is private:** the repo holds only pins and our own code.
+The image contains the integrations themselves, and Mammotion-HA had no licence up to the
+version pinned here, so it can't be republished.
 
 ## What is in it
 
@@ -49,7 +50,7 @@ Renovate in k8s-at-home picks up the new tag.
 
 Renovate bumps Home Assistant (tag + digest) and each integration and card (tag + commit, or
 version + sha256) here. Minor and patch updates merge themselves when CI is green. Two kinds wait
-for a human: hass-eso, which has no releases and tracks `main` by commit, and cards, because CI
+for a human: ignitis_energysmart, which tracks a branch of our fork by commit, and cards, because CI
 only checks a card's bytes, not that the dashboards still render with it.
 
 ## Adding an integration

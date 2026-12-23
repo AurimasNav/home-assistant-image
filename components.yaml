@@ -9,8 +9,8 @@
 # card: <name>    -> a Lovelace card: release asset `asset` (one .js file), checked by sha256,
 #                    served by image_cards as /image-cards/<name>.js
 #
-# Licences: Mammotion-HA and hass-eso have none, which is why this repo and its
-# image are private.
+# Licences: this repo is public and holds only pins and our own code. The built image is a
+# private package: Mammotion-HA got its licence (GPL-3.0) after v0.6.28, the version pinned here.
 
 - domain: bhyve
   source: github
@@ -26,20 +26,21 @@
   tag: 0.0.110
   commit: 9f8f6c665b8cd36d0e4d68331285435641e237db
 
-- domain: eso
-  source: github
-  repo: algirdasc/hass-eso
-  # No tags upstream: tracks the default branch by commit.
-  # renovate: datasource=git-refs depName=https://github.com/algirdasc/hass-eso
-  branch: main
-  commit: 5969af16786d9af87b68dd9c79f2cfb22730c851
-
 - domain: hikvision_bridge
   source: github
   repo: yannik2480/hikvision_bridge
   # renovate: datasource=github-tags depName=yannik2480/hikvision_bridge
   tag: v0.9.26
   commit: 11a8d702a93ffb14ce277065b35c34c87cffc7d1
+
+- domain: ignitis_energysmart
+  source: github
+  # Our fork of jut-a/ha-ignitis-energysmart: 0.1.1 plus the fix for days published late.
+  # Back to upstream's tag once a release has the fix.
+  repo: AurimasNav/ha-ignitis-energysmart
+  # renovate: datasource=git-refs depName=https://github.com/AurimasNav/ha-ignitis-energysmart
+  branch: fix/refill-missing-hours
+  commit: e8760b687b92f4fedfeedf42c0f9d3462d58f210
 
 - domain: mammotion
   source: github

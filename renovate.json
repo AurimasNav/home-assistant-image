@@ -18,7 +18,7 @@
     },
     {
       "customType": "regex",
-      "description": "Integrations without tags, pinned to a branch commit (hass-eso)",
+      "description": "Integrations without tags, pinned to a branch commit (ignitis_energysmart)",
       "managerFilePatterns": [
         "/^components\\.yaml$/"
       ],
@@ -60,7 +60,7 @@
       "allowedVersions": "/^\\d{4}\\.\\d{1,2}\\.\\d+$/"
     },
     {
-      "description": "Minor and patch updates merge themselves once the build and both offline tests pass. Renovate merges them itself (platformAutomerge off): this private repo on GitHub Free has no branch protection, which GitHub's auto-merge needs",
+      "description": "Minor and patch updates merge themselves once the build and both offline tests pass. Renovate merges them itself (platformAutomerge off): this repo has no branch protection, which GitHub's auto-merge needs",
       "matchUpdateTypes": [
         "minor",
         "patch",
@@ -70,7 +70,7 @@
       "automerge": true
     },
     {
-      "description": "hass-eso has no releases: every upstream commit on main waits for a human",
+      "description": "ignitis_energysmart tracks a branch of our fork: every new commit waits for a human",
       "matchDatasources": [
         "git-refs"
       ],
