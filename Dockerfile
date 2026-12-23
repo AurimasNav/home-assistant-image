@@ -4,7 +4,7 @@
 # the integrations and cards; the FROM line pins Home Assistant (tag + digest,
 # Renovate bumps both).
 
-FROM ghcr.io/home-assistant/home-assistant:2026.12.1@sha256:fabc5f84d03dec802ed41cf744f6b66440d5b02a93ab5760d30e6b18d0abd630 AS base
+FROM ghcr.io/home-assistant/home-assistant:2026.11.3@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847 AS base
 
 # Fetch the integrations and cards at their pinned commits / release hashes.
 FROM base AS fetch
