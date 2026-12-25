@@ -41,6 +41,14 @@
   tag: v0.9.31
   commit: cadcab8d1b8572cee8a31da08ecb9f70e6a27144
 
+# Samsung ACs over the home network, without the SmartThings cloud.
+- domain: localthings
+  source: github
+  repo: mbillow/localthings
+  # renovate: datasource=github-tags depName=mbillow/localthings
+  tag: v0.42.0
+  commit: a2fafcdb72c4918569572c9b14d0b17cc4a06ddf
+
 - domain: mammotion
   source: github
   repo: mikey0000/Mammotion-HA
