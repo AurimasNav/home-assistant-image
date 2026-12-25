@@ -48,6 +48,7 @@
   # renovate: datasource=github-tags depName=mbillow/localthings
   tag: v0.42.0
   commit: a2fafcdb72c4918569572c9b14d0b17cc4a06ddf
+  pins: ["smartthings-local==0.1.27"]
 
 - domain: mammotion
   source: github
