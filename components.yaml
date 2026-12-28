@@ -60,9 +60,9 @@
   source: release
   repo: Jezza34000/homeassistant_petkit
   # renovate: datasource=github-release-attachments depName=Jezza34000/homeassistant_petkit
-  tag: 1.30.0
+  tag: 1.30.1
   asset: petkit.zip
-  sha256: bedee47873af216f86c3e9ad705da099875607e8cd95fb16451868912ab0ad9b
+  sha256: be120d9fd4a605035588375148a98792f538611df816a52fe56bfc6abee74e25
 
 # Serves the cards below and loads them in every frontend (custom_components/image_cards).
 - domain: image_cards
