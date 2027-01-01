@@ -77,6 +77,17 @@
       "automerge": false
     },
     {
+      "description": "LocalThings controls the ACs over the home network and has frequent releases: its updates wait for a human, and for a release that is at least 3 days old",
+      "matchDatasources": [
+        "github-tags"
+      ],
+      "matchPackageNames": [
+        "mbillow/localthings"
+      ],
+      "minimumReleaseAge": "3 days",
+      "automerge": false
+    },
+    {
       "description": "Lovelace cards: CI only checks the file's bytes, not that the card still renders, so card bumps wait for a human who checks the dashboards",
       "matchDatasources": [
         "github-release-attachments"
