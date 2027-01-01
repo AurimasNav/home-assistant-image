@@ -158,7 +158,8 @@ def main():
         if manifest.get("domain") != domain:
             raise SystemExit(f"{domain}: manifest says domain {manifest.get('domain')!r}")
         reqs = manifest.get("requirements") or []
-        requirements += reqs
+        # exact versions from components.yaml narrow the manifest's open ranges
+        requirements += reqs + entry.get("pins", [])
         installed[domain] = {
             "repo": repo,
             "ref": ref,
