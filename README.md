@@ -48,9 +48,10 @@ Renovate in k8s-at-home picks up the new tag.
 ## Updates
 
 Renovate bumps Home Assistant (tag + digest) and each integration and card (tag + commit, or
-version + sha256) here. Minor and patch updates merge themselves when CI is green. Two kinds wait
-for a human: hass-eso, which has no releases and tracks `main` by commit, and cards, because CI
-only checks a card's bytes, not that the dashboards still render with it.
+version + sha256) here. Minor and patch updates merge themselves when CI is green. Three kinds wait
+for a human: hass-eso, which has no releases and tracks `main` by commit; cards, because CI
+only checks a card's bytes, not that the dashboards still render with it; and LocalThings, which
+controls the ACs (also only releases that are at least 3 days old).
 
 ## Adding an integration
 
