@@ -48,6 +48,8 @@
   # renovate: datasource=github-tags depName=mbillow/localthings
   tag: v0.42.0
   commit: a2fafcdb72c4918569572c9b14d0b17cc4a06ddf
+  # exact version for a helper library the manifest leaves open. Renovate doesn't update it: when a
+  # new tag needs a newer one, the build fails until this is raised by hand.
   pins: ["smartthings-local==0.1.27"]
 
 - domain: mammotion
