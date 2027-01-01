@@ -63,9 +63,9 @@
   source: release
   repo: greghesp/ha-bambulab
   # renovate: datasource=github-release-attachments depName=greghesp/ha-bambulab
-  tag: v3.0.2
+  tag: v3.0.3
   asset: bambu_lab.zip
-  sha256: 5a6f16f384e2d8660fc96cd7826d8005fdf61aea9034b18dda6e386fb5eaa460
+  sha256: 10ca004ad40a87d9293ce91d0c397529a350b90b9c6119423b39ad47b4f62ac3
 
 - domain: petkit
   source: release
